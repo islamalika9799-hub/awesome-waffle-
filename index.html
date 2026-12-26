@@ -3,270 +3,342 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Awesome Waffle — Damga Kartı</title>
+  <title>Awesome Waffle — Sadakat Kartı</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    :root {
+      --bg-top: #dff2fc;
+      --bg-bottom: #cbe9fa;
+      --card: #ffffff;
+      --ink: #0f3d5e;
+      --muted: #4b6b82;
+      --accent: #0f3d5e;
+      --accent-hover: #092940;
+      --badge-bg: #e0f2fe;
+      --badge-ink: #0369a1;
+      --slot-bg: #f4fafe;
+      --slot-border: #93c5fd;
+      --done-bg: #0284c7;
+      --reward-bg: #fef3c7;
+      --reward-border: #d97706;
+      --caramel: #b45309;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, #fff6e5 0%, #ffe0b2 100%);
       padding: 20px;
-      color: #3e2723;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      color: var(--ink);
     }
+
     .card {
       width: 100%;
-      max-width: 390px;
-      background: #ffffff;
+      max-width: 420px;
+      background: var(--card);
       border-radius: 28px;
       padding: 28px 22px;
-      box-shadow: 0 20px 45px rgba(62, 39, 35, 0.14);
+      box-shadow: 0 18px 40px rgba(15, 61, 94, 0.14);
       text-align: center;
+      border: 1px solid rgba(15, 61, 94, 0.08);
     }
+
     .badge {
       display: inline-block;
-      background: #fff3e0;
-      color: #e65100;
-      font-weight: 700;
+      background: var(--badge-bg);
+      color: var(--badge-ink);
       font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
       padding: 6px 14px;
       border-radius: 999px;
-      margin-bottom: 12px;
-      letter-spacing: 0.4px;
+      margin-bottom: 14px;
     }
-    h1 { font-size: 26px; font-weight: 800; margin-bottom: 6px; color: #3e2723; }
-    .subtitle { font-size: 14px; color: #6d4c41; margin-bottom: 22px; }
-    .stamps {
+
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .subtitle strong {
+      color: var(--caramel);
+    }
+
+    .grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
       margin-bottom: 20px;
     }
-    .stamp {
+
+    .slot {
       aspect-ratio: 1 / 1;
-      border-radius: 20px;
-      border: 2px dashed #d7ccc8;
+      border-radius: 18px;
+      border: 2px dashed var(--slot-border);
+      background: var(--slot-bg);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 6px;
       font-size: 13px;
-      font-weight: 700;
-      color: #a1887f;
-      background: #fafafa;
-      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+      font-weight: 600;
+      color: var(--muted);
+      transition: transform 0.2s ease, background 0.2s ease;
     }
-    .stamp.active {
-      border: 2px solid #f57c00;
-      background: linear-gradient(135deg, #ffb74d, #f57c00);
-      color: #fff;
-      transform: scale(1.04);
-      box-shadow: 0 8px 18px rgba(245, 124, 0, 0.28);
+
+    .slot.filled {
+      border-style: solid;
+      border-color: var(--done-bg);
+      background: var(--done-bg);
+      color: #ffffff;
+      transform: scale(1.02);
     }
-    .stamp.gift {
-      border: 2px dashed #8d6e63;
-      background: #fff8e1;
-      color: #6d4c41;
+
+    .slot.reward {
+      border-color: var(--reward-border);
+      background: var(--reward-bg);
+      color: var(--caramel);
     }
-    .stamp.gift.ready {
-      border: 2px solid #2e7d32;
-      background: linear-gradient(135deg, #66bb6a, #2e7d32);
-      color: #fff;
+
+    .slot.reward.ready {
+      background: var(--caramel);
+      border-color: var(--caramel);
+      color: #ffffff;
       animation: pulse 1.4s infinite;
     }
-    .stamp span.icon { font-size: 26px; margin-bottom: 4px; }
-    @keyframes pulse {
-      0% { transform: scale(1); }
-      50% { transform: scale(1.06); }
-      100% { transform: scale(1); }
+
+    .icon {
+      font-size: 24px;
+      line-height: 1;
     }
+
     .status {
       font-size: 15px;
       font-weight: 700;
-      margin-bottom: 18px;
-      color: #4e342e;
+      margin-bottom: 16px;
       min-height: 22px;
+      color: var(--ink);
     }
+
     .btn {
       width: 100%;
       border: none;
       border-radius: 16px;
-      padding: 15px;
+      padding: 15px 18px;
       font-size: 16px;
       font-weight: 700;
       cursor: pointer;
-      background: #3e2723;
-      color: #fff;
-      transition: opacity 0.2s, transform 0.1s;
+      background: var(--accent);
+      color: #ffffff;
+      transition: background 0.2s ease;
     }
-    .btn:active { transform: scale(0.98); }
-    .btn.gift-btn { background: #2e7d32; }
-    .note { margin-top: 14px; font-size: 12px; color: #8d6e63; }
 
-    /* Modal */
-    .modal-bg {
+    .btn:hover { background: var(--accent-hover); }
+
+    .btn-secondary {
+      margin-top: 10px;
+      background: #e0f2fe;
+      color: var(--ink);
+      font-size: 14px;
+      padding: 11px 14px;
+    }
+
+    .btn-secondary:hover { background: #bae6fd; }
+
+    .hint {
+      margin-top: 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.48);
+      background: rgba(15, 61, 94, 0.45);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 20px;
+      z-index: 50;
     }
-    .modal-bg.open { display: flex; }
+
+    .modal-backdrop.open { display: flex; }
+
     .modal {
       width: 100%;
-      max-width: 320px;
-      background: #fff;
+      max-width: 340px;
+      background: #ffffff;
       border-radius: 22px;
       padding: 22px;
       text-align: center;
-      box-shadow: 0 18px 40px rgba(0,0,0,0.22);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.22);
     }
-    .modal h2 { font-size: 18px; margin-bottom: 6px; }
-    .modal p { font-size: 13px; color: #6d4c41; margin-bottom: 14px; }
-    .pin-input {
+
+    .modal h2 { font-size: 19px; margin-bottom: 8px; }
+    .modal p { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; }
+
+    .modal input {
       width: 100%;
-      font-size: 24px;
+      padding: 12px 14px;
+      font-size: 18px;
       text-align: center;
-      letter-spacing: 8px;
-      padding: 10px;
+      letter-spacing: 0.25em;
+      border: 2px solid var(--slot-border);
       border-radius: 12px;
-      border: 2px solid #d7ccc8;
       margin-bottom: 12px;
       outline: none;
     }
-    .pin-input:focus { border-color: #f57c00; }
-    .error { color: #d32f2f; font-size: 13px; min-height: 18px; margin-bottom: 10px; font-weight: 600; }
-    .modal-actions { display: flex; gap: 8px; }
-    .btn-sec {
-      flex: 1;
-      border: none;
-      border-radius: 12px;
-      padding: 12px;
-      font-weight: 700;
-      background: #efebe9;
-      color: #4e342e;
-      cursor: pointer;
-    }
-    .btn-ok {
-      flex: 1;
-      border: none;
-      border-radius: 12px;
-      padding: 12px;
-      font-weight: 700;
-      background: #f57c00;
-      color: #fff;
-      cursor: pointer;
+
+    .modal input:focus { border-color: var(--accent); }
+
+    .modal-actions { display: flex; gap: 10px; }
+    .modal-actions .btn { padding: 12px; font-size: 14px; }
+
+    .error { color: #b91c1c; font-size: 13px; margin-bottom: 10px; min-height: 18px; }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
     }
   </style>
 </head>
 <body>
-  <div class="card">
+  <main class="card">
     <div class="badge">SADAKAT KARTI</div>
     <h1>Awesome Waffle</h1>
-    <div class="subtitle">5 damga topla, <strong>6. waffle bizden!</strong></div>
+    <p class="subtitle">5 damga topla, <strong>6. waffle bizden!</strong></p>
 
-    <div class="stamps" id="stampsGrid"></div>
+    <section class="grid" id="grid" aria-label="Damga kartı"></section>
 
-    <div class="status" id="statusText"></div>
-    <button class="btn" id="mainBtn" onclick="openPinModal()">Damga Ekle (Kasa Onayı)</button>
-    <div class="note">Damga eklemek veya hediye kullanmak için kasaya gösterin.</div>
-  </div>
+    <div class="status" id="status"></div>
 
-  <div class="modal-bg" id="modalBg">
+    <button class="btn" id="actionBtn" type="button">Damga Ekle (Kasa Onayı)</button>
+    <button class="btn btn-secondary" id="resetBtn" type="button" style="display:none;">Hediyeyi Kullan &amp; Sıfırla</button>
+
+    <p class="hint">Damga eklemek veya hediye kullanmak için kasaya gösterin.</p>
+  </main>
+
+  <div class="modal-backdrop" id="pinModal" role="dialog" aria-modal="true">
     <div class="modal">
-      <h2 id="modalTitle">Kasa Onayı</h2>
-      <p id="modalDesc">Kasiyer PIN kodunu girin</p>
-      <input type="password" inputmode="numeric" maxlength="4" class="pin-input" id="pinInput" placeholder="••••" />
-      <div class="error" id="errorText"></div>
+      <h2 id="modalTitle">Kasa PIN Kodu</h2>
+      <p id="modalDesc">İşlemi onaylamak için 4 haneli PIN kodunu girin.</p>
+      <input type="password" inputmode="numeric" maxlength="4" id="pinInput" placeholder="••••" autocomplete="off" />
+      <div class="error" id="pinError"></div>
       <div class="modal-actions">
-        <button class="btn-sec" onclick="closeModal()">İptal</button>
-        <button class="btn-ok" onclick="confirmPin()">Onayla</button>
+        <button class="btn btn-secondary" id="cancelPin" type="button" style="margin-top:0;">İptal</button>
+        <button class="btn" id="confirmPin" type="button">Onayla</button>
       </div>
     </div>
   </div>
 
   <script>
-    const CASHIER_PIN = "1997";
-    const TARGET_STAMPS = 5;
+    const PIN_CODE = "1997";
     const STORAGE_KEY = "awesome_waffle_stamps_v1";
+    const MAX_STAMPS = 5;
 
-    let stamps = parseInt(localStorage.getItem(STORAGE_KEY) || "0", 10);
-    if (isNaN(stamps) || stamps < 0) stamps = 0;
+    let stamps = Number(localStorage.getItem(STORAGE_KEY) || "0");
+    if (Number.isNaN(stamps) || stamps < 0 || stamps > MAX_STAMPS) stamps = 0;
+
+    let pendingAction = null;
+
+    const gridEl = document.getElementById("grid");
+    const statusEl = document.getElementById("status");
+    const actionBtn = document.getElementById("actionBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const modalEl = document.getElementById("pinModal");
+    const pinInput = document.getElementById("pinInput");
+    const pinError = document.getElementById("pinError");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalDesc = document.getElementById("modalDesc");
 
     function render() {
-      const grid = document.getElementById("stampsGrid");
-      grid.innerHTML = "";
+      gridEl.innerHTML = "";
 
-      for (let i = 1; i <= TARGET_STAMPS; i++) {
-        const div = document.createElement("div");
-        const active = i <= stamps;
-        div.className = "stamp" + (active ? " active" : "");
-        div.innerHTML = `<span class="icon">${active ? "🧇" : "○"}</span><span>${i}. Damga</span>`;
-        grid.appendChild(div);
+      for (let i = 1; i <= MAX_STAMPS; i++) {
+        const filled = i <= stamps;
+        const slot = document.createElement("div");
+        slot.className = "slot" + (filled ? " filled" : "");
+        slot.innerHTML = `
+          <span class="icon">${filled ? "🧇" : "○"}</span>
+          <span>${i}. Damga</span>
+        `;
+        gridEl.appendChild(slot);
       }
 
-      const giftDiv = document.createElement("div");
-      const ready = stamps >= TARGET_STAMPS;
-      giftDiv.className = "stamp gift" + (ready ? " ready" : "");
-      giftDiv.innerHTML = `<span class="icon">🎁</span><span>6. BEDAVA</span>`;
-      grid.appendChild(giftDiv);
+      const rewardReady = stamps >= MAX_STAMPS;
+      const rewardSlot = document.createElement("div");
+      rewardSlot.className = "slot reward" + (rewardReady ? " ready" : "");
+      rewardSlot.innerHTML = `
+        <span class="icon">🎁</span>
+        <span>6. BEDAVA</span>
+      `;
+      gridEl.appendChild(rewardSlot);
 
-      const statusText = document.getElementById("statusText");
-      const mainBtn = document.getElementById("mainBtn");
-
-      if (ready) {
-        statusText.textContent = "Tebrikler! 6. waffle'ın hazır 🎉";
-        mainBtn.textContent = "Hediyeyi Kullan ve Sıfırla";
-        mainBtn.className = "btn gift-btn";
-      } else if (stamps === 0) {
-        statusText.textContent = "İlk damganı almak için kasaya göster.";
-        mainBtn.textContent = "Damga Ekle (Kasa Onayı)";
-        mainBtn.className = "btn";
+      if (rewardReady) {
+        statusEl.textContent = "Tebrikler! 6. waffle hediyeniz hazır.";
+        actionBtn.style.display = "none";
+        resetBtn.style.display = "block";
       } else {
-        const left = TARGET_STAMPS - stamps;
-        statusText.textContent = `${stamps} / ${TARGET_STAMPS} damga — Hediye için ${left} waffle kaldı!`;
-        mainBtn.textContent = "Damga Ekle (Kasa Onayı)";
-        mainBtn.className = "btn";
+        const left = MAX_STAMPS - stamps;
+        statusEl.textContent = stamps === 0
+          ? "İlk damganı almak için kasaya göster."
+          : `${stamps}/5 damga toplandı — ${left} damga kaldı.`;
+        actionBtn.style.display = "block";
+        resetBtn.style.display = "none";
       }
     }
 
-    function openPinModal() {
-      document.getElementById("pinInput").value = "";
-      document.getElementById("errorText").textContent = "";
-      const ready = stamps >= TARGET_STAMPS;
-      document.getElementById("modalTitle").textContent = ready ? "Hediye Onayı" : "Damga Onayı";
-      document.getElementById("modalDesc").textContent = ready
-        ? "Hediyeyi teslim edip kartı sıfırlamak için PIN girin."
-        : "Yeni damga eklemek için kasiyer PIN kodunu girin.";
-      document.getElementById("modalBg").classList.add("open");
-      setTimeout(() => document.getElementById("pinInput").focus(), 100);
+    function openModal(mode) {
+      pendingAction = mode;
+      pinInput.value = "";
+      pinError.textContent = "";
+      modalTitle.textContent = mode === "add" ? "Damga Onayı (Kasa)" : "Hediye Kullanım Onayı";
+      modalDesc.textContent = mode === "add"
+        ? "Yeni damga eklemek için PIN kodunu girin."
+        : "6. bedava waffle'ı sıfırlamak için PIN kodunu girin.";
+      modalEl.classList.add("open");
+      setTimeout(() => pinInput.focus(), 60);
     }
 
     function closeModal() {
-      document.getElementById("modalBg").classList.remove("open");
+      modalEl.classList.remove("open");
+      pendingAction = null;
     }
 
-    function confirmPin() {
-      const val = document.getElementById("pinInput").value.trim();
-      if (val !== CASHIER_PIN) {
-        document.getElementById("errorText").textContent = "Hatalı PIN kodu!";
+    actionBtn.addEventListener("click", () => openModal("add"));
+    resetBtn.addEventListener("click", () => openModal("reset"));
+    document.getElementById("cancelPin").addEventListener("click", closeModal);
+
+    document.getElementById("confirmPin").addEventListener("click", () => {
+      if (pinInput.value.trim() !== PIN_CODE) {
+        pinError.textContent = "Hatalı PIN kodu.";
         return;
       }
 
-      if (stamps >= TARGET_STAMPS) {
-        stamps = 0;
-      } else {
+      if (pendingAction === "add" && stamps < MAX_STAMPS) {
         stamps += 1;
+      } else if (pendingAction === "reset") {
+        stamps = 0;
       }
 
       localStorage.setItem(STORAGE_KEY, String(stamps));
-      if (navigator.vibrate) navigator.vibrate(120);
       closeModal();
       render();
-    }
+    });
 
     render();
   </script>
